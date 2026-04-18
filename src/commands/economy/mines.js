@@ -31,7 +31,8 @@ module.exports = {
     const cfg    = db.getConfig(interaction.guildId);
     const user   = db.getUser(interaction.user.id, interaction.guildId);
     const symbol = cfg.currency_emoji || '€';
-    const raw    = interaction.options.getString('mise');
+    const miseRaw = interaction.options.get('mise');
+    const raw     = miseRaw ? String(miseRaw.value) : null;
     const mines  = interaction.options.getInteger('mines') ?? 3;
 
     const bet = parseBet(raw, user.balance);
